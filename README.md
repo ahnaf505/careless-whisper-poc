@@ -67,9 +67,21 @@ uv run main.py
    
 7. Continue with the setup!
 
+## Visualizing results
 
+After collecting samples with `main.py` (saved to `latency.db`), generate a graph:
 
+```bash
+uv run visualize.py
+```
 
+This writes `latency.png`: every RTT sample as a dot, with a red moving-average
+line (300 samples by default) so sustained shifts are easy to spot. It also
+prints the sample count, median, and p95 latency.
 
+Options:
 
-
+```bash
+uv run visualize.py --db other-run.db --out other-run.png --window 50
+uv run visualize.py --show   # also open an interactive window
+```
